@@ -37,9 +37,10 @@
 # --mounts /var/lib/tailscale. The mount keeps the box's tailnet identity from DGX OS.
 #
 # --mounts "DIR ..." binds more directories from the DGX OS root, beside the built-in /home, /srv,
-# /var/log, /var/lib/docker, /var/lib/containerd, /var/lib/spark-watchdog and /var/lib/nfs. Model
-# recipes that keep weights or compose directories in /var/tmp want --mounts /var/tmp. System
-# directories (/, /etc, /usr, /boot, /run, ...) are refused. install creates a missing source.
+# /var/log, /var/lib/docker, /var/lib/containerd, /var/lib/kindling, /var/lib/spark-watchdog and
+# /var/lib/nfs. Model recipes that keep weights or compose directories in /var/tmp want --mounts
+# /var/tmp. System directories (/, /etc, /usr, /boot, /run, ...) are refused. install creates a
+# missing source.
 #
 # --connectx-mtu N is the RoCE MTU for the ConnectX ports (256 ... 4096, default 4096; 0 turns it
 # off). At boot each ConnectX port whose Ethernet MTU is too small for it is raised to N + 104 (4200
@@ -291,7 +292,7 @@ install_image() {
   change "added image /images/spark-os-$version.erofs and /boot/sparkos/$version/ (kernel, initrd, entry.conf)" \
     "rm -rf /boot/sparkos/$version /images/spark-os-$version.erofs && update-grub   (or: kindling-setup remove $version)"
   # Sources for the image's bind mounts (setup/customize.sh) that DGX OS may not have made.
-  for dir in /var/lib/spark-watchdog /var/lib/nfs /srv $mounts; do
+  for dir in /var/lib/kindling /var/lib/spark-watchdog /var/lib/nfs /srv $mounts; do
     [ -d "$host$dir" ] && continue
     install -d "$host$dir"
     change "created $dir" "rmdir $dir"
