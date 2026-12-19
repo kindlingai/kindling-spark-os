@@ -18,7 +18,7 @@ The image is an erofs file on the DGX OS disk, and every boot starts from the sa
   config and `/etc/spark`. `sparkos-netsave` writes network config edits made while running
   (nmcli, nmtui, `netplan set`) back to the DGX OS disk, so they stay at reboot.
 - systemd binds `/home`, `/srv`, `/var/log`, `/var/lib/docker`, `/var/lib/containerd`,
-  `/var/lib/spark-watchdog` and `/var/lib/nfs` from the DGX OS disk. `--mounts` adds more.
+  `/var/lib/kindling`, `/var/lib/spark-watchdog` and `/var/lib/nfs` from the DGX OS disk. `--mounts` adds more.
 - `sparkos-users` copies in DGX OS's login users (uid 1000 and up) and `/etc/sudoers.d`
 
 Users log in with their DGX OS passwords and keys, and keep their DGX OS group memberships. If a

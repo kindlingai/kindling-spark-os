@@ -19,12 +19,13 @@ useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nolo
 
 # Persistent state stays on the box's own root disk, which the initramfs leaves at
 # /run/sparkos/host. /var/log too, so the journal survives a reboot instead of filling the RAM
-# overlay. spark-watchdog's reset log must outlive the reset it records, or its "two resets in an
-# hour means stop" guard never fires. /var/lib/nfs holds the NFS server's export and lock-recovery
-# state. /srv is where model recipes look for weights by default (/srv/models/...). kindling-setup
-# install creates any source directory DGX OS lacks, and binds more with --mounts (EXTRA_MOUNTS).
-# A site layer adds its own binds the same way.
-for d in home srv var/log var/lib/docker var/lib/containerd var/lib/spark-watchdog var/lib/nfs ${EXTRA_MOUNTS:-}; do
+# overlay. /var/lib/kindling holds the kindling daemon state, model-loader store and recipe cache,
+# which would otherwise fill the 4 GiB RAM overlay. spark-watchdog's reset log must outlive the
+# reset it records, or its "two resets in an hour means stop" guard never fires. /var/lib/nfs holds
+# the NFS server's export and lock-recovery state. /srv is where model recipes look for weights by
+# default (/srv/models/...). kindling-setup install creates any source directory DGX OS lacks, and
+# binds more with --mounts (EXTRA_MOUNTS). A site layer adds its own binds the same way.
+for d in home srv var/log var/lib/docker var/lib/containerd var/lib/kindling var/lib/spark-watchdog var/lib/nfs ${EXTRA_MOUNTS:-}; do
   d=${d#/}
   mkdir -p "/$d"
   echo "/run/sparkos/host/$d /$d none bind,nofail 0 0" >> /etc/fstab
